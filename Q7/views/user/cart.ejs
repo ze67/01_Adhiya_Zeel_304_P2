@@ -1,0 +1,7 @@
+<h2>Your Cart</h2>
+<ul>
+  <% cart.forEach(p => { %>
+    <li><%= p.name %> - $<%= p.price %></li>
+  <% }) %>
+</ul>
+<a href="/">Continue Shopping</a>

@@ -1,0 +1,19 @@
+<section>
+  <h2><%= emp.name %> (<%= emp.empId %>)</h2>
+  <p><b>Email:</b> <%= emp.email %></p>
+
+  <h3>Salary</h3>
+  <ul>
+    <li>Basic: ₹ <%= emp.basic.toFixed(2) %></li>
+    <li>HRA: ₹ <%= emp.hra.toFixed(2) %></li>
+    <li>DA: ₹ <%= emp.da.toFixed(2) %></li>
+    <li>Allowance: ₹ <%= emp.allowance.toFixed(2) %></li>
+    <li>Deductions: ₹ <%= emp.deductions.toFixed(2) %></li>
+    <li><b>Net Salary:</b> ₹ <%= emp.netSalary.toFixed(2) %></li>
+  </ul>
+
+  <p class="actions">
+    <a class="btn" href="/employees/<%= emp._id %>/edit">Edit</a>
+    <a class="btn" href="/employees">Back</a>
+  </p>
+</section>

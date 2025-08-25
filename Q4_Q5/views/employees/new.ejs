@@ -1,0 +1,16 @@
+<section>
+  <h2>Add Employee</h2>
+  <form method="post" action="/employees">
+    <div><label>Name</label><input name="name" required /></div>
+    <div><label>Email</label><input name="email" type="email" required /></div>
+
+    <h3 style="margin-top:16px;">Salary</h3>
+    <div><label>Basic</label><input name="basic" type="number" step="0.01" required /></div>
+    <div><label>HRA</label><input name="hra" type="number" step="0.01" /></div>
+    <div><label>DA</label><input name="da" type="number" step="0.01" /></div>
+    <div><label>Allowance</label><input name="allowance" type="number" step="0.01" /></div>
+    <div><label>Deductions</label><input name="deductions" type="number" step="0.01" /></div>
+
+    <div style="margin-top:14px;"><button class="btn primary" type="submit">Create & Send Email</button></div>
+  </form>
+</section>

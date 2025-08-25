@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>My Profile</title>
+  <link rel="stylesheet" href="/employee/css/styles.css" />
+</head>
+<body>
+  <div class="nav">
+    <div>Employee Portal</div>
+    <div>
+      <a href="/employee/profile.html">Profile</a>
+      <a href="/employee/leave.html">Leave</a>
+      <button class="btn secondary" id="btnLogout">Logout</button>
+    </div>
+  </div>
+  <div class="container">
+    <h2>My Profile</h2>
+    <div id="profile"></div>
+  </div>
+
+  <script>
+    const TOKEN_KEY = 'emp_jwt';
+    function getToken(){ return localStorage.getItem(TOKEN_KEY); }
+    function clearToken(){ localStorage.removeItem(TOKEN_KEY); }
+    function requireAuth(){ if(!getToken()) location.href='/employee/login.html'; }
+    requireAuth();
+
+    document.getElementById('btnLogout').onclick = () => { clearToken(); location.href='/employee/login.html'; };
+
+    (async function loadMe(){
+      const res = await fetch('/api/me', { headers: { 'Authorization': 'Bearer '+getToken() }});
+      if(res.status===401){ clearToken(); location.href='/employee/login.html'; return; }
+      const me = await res.json();
+      const html = `
+        <p><b>Employee ID:</b> ${me.empId}</p>
+        <p><b>Name:</b> ${me.name}</p>
+        <p><b>Email:</b> ${me.email}</p>
+        <h3>Salary</h3>
+        <ul>
+          <li>Basic: ₹ ${Number(me.salary.basic||0).toFixed(2)}</li>
+          <li>HRA: ₹ ${Number(me.salary.hra||0).toFixed(2)}</li>
+          <li>DA: ₹ ${Number(me.salary.da||0).toFixed(2)}</li>
+          <li>Allowance: ₹ ${Number(me.salary.allowance||0).toFixed(2)}</li>
+          <li>Deductions: ₹ ${Number(me.salary.deductions||0).toFixed(2)}</li>
+          <li><b>Net:</b> ₹ ${Number(me.salary.netSalary||0).toFixed(2)}</li>
+        </ul>
+      `;
+      document.getElementById('profile').innerHTML = html;
+    })();
+  </script>
+</body>
+</html>

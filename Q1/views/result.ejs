@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Data</title>
+</head>
+<body>
+    <h2>Submitted User Data</h2>
+    <table border="1" cellpadding="10">
+        <tr><td>Username</td><td><%= user.username %></td></tr>
+        <tr><td>Email</td><td><%= user.email %></td></tr>
+        <tr><td>Gender</td><td><%= user.gender %></td></tr>
+        <tr><td>Hobbies</td><td><%= user.hobbies %></td></tr>
+        <tr>
+            <td>Profile Picture</td>
+            <td><% if (user.profilePic) { %>
+                <img src="/uploads/<%= user.profilePic %>" width="100">
+            <% } else { %> No file <% } %></td>
+        </tr>
+        <tr>
+            <td>Other Pictures</td>
+            <td>
+                <% if (user.otherPics.length > 0) { %>
+                    <% user.otherPics.forEach(pic => { %>
+                        <img src="/uploads/<%= pic %>" width="100">
+                    <% }) %>
+                <% } else { %> No files <% } %>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+    <a href="/download/<%= user.username %>">Download Data File</a>
+</body>
+</html>

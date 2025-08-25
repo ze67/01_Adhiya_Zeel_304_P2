@@ -1,0 +1,16 @@
+<h2>Manage Categories</h2>
+<form method="POST" action="/admin/categories">
+  <input type="text" name="name" placeholder="Category Name" required>
+  <select name="parent">
+    <option value="">--No Parent--</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c._id %>"><%= c.name %></option>
+    <% }) %>
+  </select>
+  <button type="submit">Add Category</button>
+</form>
+<ul>
+  <% categories.forEach(c => { %>
+    <li><%= c.name %></li>
+  <% }) %>
+</ul>

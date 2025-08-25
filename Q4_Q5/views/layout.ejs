@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title><%= typeof title !== 'undefined' ? title : 'ERP Admin' %></title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand"><a href="/dashboard">ERP Admin</a></div>
+    <ul>
+      <% if (admin) { %>
+        <li><a href="/employees">Employees</a></li>
+        <li><form method="get" action="/logout"><button type="submit" class="linklike">Logout</button></form></li>
+      <% } %>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <% if (success) { %><div class="alert success"><%= success %></div><% } %>
+    <% if (error)   { %><div class="alert error"><%= error %></div><% } %>
+
+    <%- body %>
+  </div>
+</body>
+</html>

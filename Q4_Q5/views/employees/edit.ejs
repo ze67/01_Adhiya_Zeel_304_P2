@@ -1,0 +1,16 @@
+<section>
+  <h2>Edit <%= emp.name %> (<%= emp.empId %>)</h2>
+  <form method="post" action="/employees/<%= emp._id %>?_method=PUT">
+    <div><label>Name</label><input name="name" value="<%= emp.name %>" required /></div>
+    <div><label>Email</label><input name="email" type="email" value="<%= emp.email %>" required /></div>
+
+    <h3 style="margin-top:16px;">Salary</h3>
+    <div><label>Basic</label><input name="basic" type="number" step="0.01" value="<%= emp.basic %>" required /></div>
+    <div><label>HRA</label><input name="hra" type="number" step="0.01" value="<%= emp.hra %>" /></div>
+    <div><label>DA</label><input name="da" type="number" step="0.01" value="<%= emp.da %>" /></div>
+    <div><label>Allowance</label><input name="allowance" type="number" step="0.01" value="<%= emp.allowance %>" /></div>
+    <div><label>Deductions</label><input name="deductions" type="number" step="0.01" value="<%= emp.deductions %>" /></div>
+
+    <div style="margin-top:14px;"><button class="btn primary" type="submit">Update</button></div>
+  </form>
+</section>

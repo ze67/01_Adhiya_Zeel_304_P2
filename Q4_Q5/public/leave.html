@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Leave Application</title>
+  <link rel="stylesheet" href="/employee/css/styles.css" />
+</head>
+<body>
+  <div class="nav">
+    <div>Employee Portal</div>
+    <div>
+      <a href="/employee/profile.html">Profile</a>
+      <a href="/employee/leave.html">Leave</a>
+      <button class="btn secondary" id="btnLogout">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>Apply for Leave</h2>
+    <div id="msg" class="alert error" style="display:none;"></div>
+
+    <div class="row">
+      <div>
+        <label>Date</label>
+        <input id="date" class="input" type="date" />
+      </div>
+      <div>
+        <label>Reason</label>
+        <input id="reason" class="input" placeholder="Reason for leave" />
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <button class="btn" id="btnSubmit">Submit</button>
+    </div>
+
+    <h2 style="margin-top:24px;">My Leave Applications</h2>
+    <table class="table">
+      <thead><tr><th>Date</th><th>Reason</th><th>Status</th><th>Created</th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const TOKEN_KEY = 'emp_jwt';
+    function getToken(){ return localStorage.getItem(TOKEN_KEY); }
+    function clearToken(){ localStorage.removeItem(TOKEN_KEY); }
+    function requireAuth(){ if(!getToken()) location.href='/employee/login.html'; }
+    requireAuth();
+
+    document.getElementById('btnLogout').onclick = () => { clearToken(); location.href='/employee/login.html'; };
+
+    function badge(granted){
+      if (granted === true) return '<span class="badge yes">Yes</span>';
+      if (granted === false) return '<span class="badge no">No</span>';
+      return '<span class="badge pending">Pending</span>';
+    }
+
+    async function loadLeaves(){
+      const res = await fetch('/api/leaves', { headers: { 'Authorization': 'Bearer '+getToken() }});
+      if(res.status===401){ clearToken(); location.href='/employee/login.html'; return; }
+      const leaves = await res.json();
+      document.getElementById('tbl').innerHTML = leaves.map(l => `
+        <tr>
+          <td>${new Date(l.date).toLocaleDateString()}</td>
+          <td>${l.reason}</td>
+          <td>${badge(l.granted)}</td>
+          <td>${new Date(l.createdAt).toLocaleString()}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function submitLeave(){
+      const date = document.getElementById('date').value;
+      const reason = document.getElementById('reason').value.trim();
+      if(!date || !reason) return showMsg('Please fill date and reason');
+
+      const res = await fetch('/api/leaves', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+getToken() },
+        body: JSON.stringify({ date, reason })
+      });
+      const data = await res.json();
+      if(!res.ok){ showMsg(data.error || 'Failed to submit leave'); return; }
+      document.getElementById('date').value = '';
+      document.getElementById('reason').value = '';
+      await loadLeaves();
+    }
+
+    function showMsg(t){ const m=document.getElementById('msg'); m.textContent=t; m.style.display='block'; }
+
+    document.getElementById('btnSubmit').addEventListener('click', submitLeave);
+    loadLeaves();
+  </script>
+</body>
+</html>
